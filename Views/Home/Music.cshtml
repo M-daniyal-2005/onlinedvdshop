@@ -1,0 +1,143 @@
+@model List<OnlineShopDVD.Models.DVD>
+@{
+    ViewData["Title"] = "Music";
+}
+
+                <!-- Top Navigation Tabs -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div class="btn-group" role="group">
+                        <a href="@Url.Action("Games", "Home")" class="btn btn-outline-secondary">Games</a>
+                        <a href="@Url.Action("Movies", "Home")" class="btn btn-outline-secondary">Movies</a>
+                        <a href="@Url.Action("Music", "Home")" class="btn btn-danger active">Music</a>
+                    </div>
+                </div>
+
+                <!-- Music Hero Section -->
+                <div class="music-hero py-5">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 class="display-4 fw-bold mb-4">Music Collection</h1>
+                            <p class="lead">Discover the latest albums, singles, and music from your favorite artists. Stream, download, and collect your music library.</p>
+                            <div class="hero-buttons">
+                                <button class="btn btn-danger btn-lg me-3" onclick="openMediaPlayer('music')">
+                                    <i class="fas fa-play me-2"></i>Play Sample
+                                </button>
+                                <button class="btn btn-outline-light btn-lg">
+                                    <i class="fas fa-download me-2"></i>Download Free
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <img src="~/images/music/music-collection.jpg" 
+                                 alt="Music Collection" class="img-fluid rounded shadow-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Music Filters -->
+                <div class="py-4 bg-dark mb-4">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <select class="form-select" id="genreFilter">
+                                <option value="">All Genres</option>
+                                <option value="pop">Pop</option>
+                                <option value="rock">Rock</option>
+                                <option value="hip-hop">Hip-Hop</option>
+                                <option value="jazz">Jazz</option>
+                                <option value="classical">Classical</option>
+                                <option value="electronic">Electronic</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <select class="form-select" id="artistFilter">
+                                <option value="">All Artists</option>
+                                <option value="taylor-swift">Taylor Swift</option>
+                                <option value="ed-sheeran">Ed Sheeran</option>
+                                <option value="beyonce">Beyoncé</option>
+                                <option value="drake">Drake</option>
+                                <option value="adele">Adele</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <select class="form-select" id="yearFilter">
+                                <option value="">All Years</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <button class="btn btn-danger w-100" onclick="applyFilters()">
+                                <i class="fas fa-filter me-2"></i>Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Albums -->
+                <div class="py-5">
+                    <h2 class="text-center mb-5">Featured Albums</h2>
+                    <div class="row">
+                        @foreach (var dvd in Model)
+                        {
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="card music-card h-100">
+                                    <img src="@(dvd.ImageUrl ?? "/images/placeholder.jpg")" 
+                                         class="card-img-top" alt="@dvd.Title">
+                                    <div class="card-body">
+                                        <h5 class="card-title">@dvd.Title</h5>
+                                        <p class="card-text text-muted">@dvd.Director</p>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="text-danger fw-bold">$@dvd.Price.ToString("F2")</span>
+                                            <div class="btn-group">
+                                                <button class="btn btn-outline-danger btn-sm" onclick="openMediaPlayer('music')">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                                @if (User.Identity?.IsAuthenticated == true)
+                                                {
+                                                    <form asp-controller="DVD" asp-action="AddToCart" method="post" class="d-inline">
+                                                        <input type="hidden" name="dvdId" value="@dvd.Id" />
+                                                        <input type="hidden" name="quantity" value="1" />
+                                                        <button type="submit" class="btn btn-danger btn-sm">
+                                                            <i class="fas fa-cart-plus"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <a asp-controller="Account" asp-action="Login" class="btn btn-danger btn-sm">
+                                                        <i class="fas fa-cart-plus"></i>
+                                                    </a>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+@section Scripts {
+    <script>
+        // Music page specific functionality
+        function applyFilters() {
+            const genre = document.getElementById('genreFilter').value;
+            const artist = document.getElementById('artistFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            
+            let filterText = 'Filtering by: ';
+            if (genre) filterText += `Genre: ${genre} `;
+            if (artist) filterText += `Artist: ${artist} `;
+            if (year) filterText += `Year: ${year} `;
+            
+            showNotification(filterText, 'info');
+        }
+    </script>
+}

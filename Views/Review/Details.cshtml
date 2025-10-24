@@ -1,0 +1,15 @@
+@model OnlineShopDVD.Models.Review
+
+<div class="card bg-dark border-secondary">
+	<div class="card-body">
+		<h4 class="card-title">@Model.DVD.Title</h4>
+		<p>Rating: <strong>@Model.Rating</strong>/5</p>
+		@if (!string.IsNullOrWhiteSpace(Model.Comment))
+		{
+			<p class="text-muted">@Model.Comment</p>
+		}
+		<small class="text-secondary">by @Model.User.UserName on @Model.CreatedAt.ToLocalTime().ToString("g")</small>
+	</div>
+</div>
+
+

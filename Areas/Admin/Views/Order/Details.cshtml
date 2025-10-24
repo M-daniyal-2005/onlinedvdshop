@@ -1,0 +1,147 @@
+@model OnlineShopDVD.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<!-- Main Layout Container -->
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content Area -->
+        <main class="col-12 px-md-4">
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-white">Order Details #@Model.Id</h1>
+                <div class="d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Orders
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Order Information -->
+                <div class="col-lg-8">
+                    <div class="card bg-dark border-secondary mb-4">
+                        <div class="card-header">
+                            <h5 class="text-white mb-0">Order Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="text-warning">Order Details</h6>
+                                    <p><strong>Order ID:</strong> #@Model.Id</p>
+                                    <p><strong>Order Date:</strong> @Model.OrderDate.ToString("MMMM dd, yyyy 'at' h:mm tt")</p>
+                                    <p><strong>Status:</strong> 
+                                        <span class="badge @(Model.Status == "Completed" ? "bg-success" : Model.Status == "Pending" ? "bg-warning" : "bg-secondary")">
+                                            @Model.Status
+                                        </span>
+                                    </p>
+                                    <p><strong>Total Amount:</strong> <span class="text-warning">$@Model.TotalAmount.ToString("F2")</span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="text-warning">Customer Information</h6>
+                                    <p><strong>Name:</strong> @Model.User?.FirstName @Model.User?.LastName</p>
+                                    <p><strong>Email:</strong> @Model.User?.Email</p>
+                                    <p><strong>Phone:</strong> @(Model.User?.PhoneNumber ?? "Not provided")</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="card bg-dark border-secondary mb-4">
+                        <div class="card-header">
+                            <h5 class="text-white mb-0">Shipping Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Address:</strong> @Model.ShippingAddress</p>
+                            <p><strong>City:</strong> @Model.ShippingCity</p>
+                            <p><strong>Postal Code:</strong> @Model.ShippingPostalCode</p>
+                            @if (!string.IsNullOrEmpty(Model.Notes))
+                            {
+                                <p><strong>Notes:</strong> @Model.Notes</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                <div class="col-lg-4">
+                    <div class="card bg-dark border-secondary">
+                        <div class="card-header">
+                            <h5 class="text-white mb-0">Order Items</h5>
+                        </div>
+                        <div class="card-body">
+                            @if (Model.OrderItems.Any())
+                            {
+                                @foreach (var item in Model.OrderItems)
+                                {
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0">
+                                            @if (!string.IsNullOrEmpty(item.DVD?.ImageUrl))
+                                            {
+                                                <img src="@item.DVD.ImageUrl" alt="@item.DVD.Title" class="rounded" width="60" height="80" style="object-fit: cover;">
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="width: 60px; height: 80px;">
+                                                    <i class="fas fa-film text-muted"></i>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="text-white mb-1">@item.DVD?.Title</h6>
+                                            <small class="text-muted">@item.DVD?.Director</small><br>
+                                            <small class="text-muted">Quantity: @item.Quantity</small><br>
+                                            <small class="text-warning">$@item.UnitPrice.ToString("F2") each</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <strong class="text-white">$@item.TotalPrice.ToString("F2")</strong>
+                                        </div>
+                                    </div>
+                                }
+                                
+                                <hr class="my-3">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="text-white">Total:</strong>
+                                    <strong class="text-warning">$@Model.TotalAmount.ToString("F2")</strong>
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">No items found for this order.</p>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Status Update -->
+                    <div class="card bg-dark border-secondary mt-4">
+                        <div class="card-header">
+                            <h5 class="text-white mb-0">Update Status</h5>
+                        </div>
+                        <div class="card-body">
+                            <form asp-action="UpdateStatus" method="post">
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <div class="mb-3">
+                                    <label for="status" class="form-label text-white">Order Status</label>
+                                    <select name="status" id="status" class="form-select bg-dark text-white border-secondary">
+                                        <option value="Pending" selected="@(Model.Status == "Pending")">Pending</option>
+                                        <option value="Processing" selected="@(Model.Status == "Processing")">Processing</option>
+                                        <option value="Shipped" selected="@(Model.Status == "Shipped")">Shipped</option>
+                                        <option value="Completed" selected="@(Model.Status == "Completed")">Completed</option>
+                                        <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Cancelled</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-red w-100">
+                                    <i class="fas fa-save me-1"></i>Update Status
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+

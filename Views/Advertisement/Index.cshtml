@@ -1,0 +1,43 @@
+@model IEnumerable<OnlineShopDVD.Models.Advertisement>
+
+<h2>Advertisements</h2>
+
+<div class="mb-3">
+	<a asp-action="Create" class="btn btn-success">Create Advertisement</a>
+</div>
+
+<table class="table table-dark table-striped">
+	<thead>
+		<tr>
+			<th>Title</th>
+			<th>Placement</th>
+			<th>Image</th>
+			<th>Active</th>
+			<th>Dates</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var a in Model)
+		{
+			<tr>
+				<td>@a.Title</td>
+				<td>@a.Placement</td>
+				<td>
+					@if (!string.IsNullOrWhiteSpace(a.ImageUrl))
+					{
+						<img src="@a.ImageUrl" style="max-height:50px;" />
+					}
+				</td>
+				<td>@a.IsActive</td>
+				<td>@a.StartDate.ToShortDateString() - @(a.EndDate?.ToShortDateString() ?? "No end")</td>
+				<td class="text-end">
+					<a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-primary">Edit</a>
+					<form asp-action="Delete" asp-route-id="@a.Id" method="post" class="d-inline ms-2">
+						<button class="btn btn-sm btn-danger" type="submit">Delete</button>
+					</form>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

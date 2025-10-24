@@ -1,0 +1,31 @@
+@model IEnumerable<OnlineShopDVD.Models.PurchaseInvoice>
+
+<h2>Purchase Invoices</h2>
+
+<div class="mb-3">
+	<a asp-action="Create" class="btn btn-success">Add Purchase Invoice</a>
+</div>
+
+<table class="table table-dark table-striped">
+	<thead>
+		<tr>
+			<th>Supplier</th>
+			<th>Product</th>
+			<th>Quantity</th>
+			<th>Cost</th>
+			<th>Date</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var i in Model)
+		{
+			<tr>
+				<td>@i.Supplier.Name</td>
+				<td>@i.DVD.Title</td>
+				<td>@i.Quantity</td>
+				<td>@i.Cost.ToString("C")</td>
+				<td>@i.PurchaseDate.ToShortDateString()</td>
+			</tr>
+		}
+	</tbody>
+</table>

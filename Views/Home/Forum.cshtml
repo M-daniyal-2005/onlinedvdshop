@@ -1,0 +1,241 @@
+@{
+    ViewData["Title"] = "Forum";
+}
+
+                <!-- Top Navigation Tabs -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-secondary">Recent</button>
+                        <button type="button" class="btn btn-danger active">Popular</button>
+                        <button type="button" class="btn btn-outline-secondary">Categories</button>
+                    </div>
+                </div>
+
+                <!-- Featured Content (Hero Section) -->
+                <div class="featured-content mb-5">
+                    <div class="position-relative">
+                        <div class="friends-watching">
+                            <small class="text-muted">
+                                <i class="fas fa-users me-1"></i>12 members online
+                            </small>
+                        </div>
+                        <div class="featured-card">
+                            <img src="~/images/movies/wolf-of-wall-street.jpg" 
+                                 alt="Community Forum" class="img-fluid rounded">
+                            <div class="featured-overlay">
+                                <div class="featured-info">
+                                    <h1 class="display-4 fw-bold mb-2">COMMUNITY FORUM</h1>
+                                    <p class="h5 mb-2">DISCUSS, SHARE, CONNECT</p>
+                                    <div class="match-percentage mb-3">
+                                        <span class="badge bg-success">Active Community</span>
+                                    </div>
+                                    <div class="featured-buttons">
+                                        <button class="btn btn-danger btn-lg me-3" data-bs-toggle="modal" data-bs-target="#newTopicModal">
+                                            <i class="fas fa-plus me-2"></i>Start Discussion
+                                        </button>
+                                        <button class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-btn-left">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn carousel-btn-right">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Popular Topics Section -->
+                <div class="popular-topics mb-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3>Popular Topics</h3>
+                        <div class="carousel-controls">
+                            <button class="btn btn-outline-secondary btn-sm me-2">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-white">Best Action Movies 2024</h5>
+                                    <p class="card-text text-muted">Share your favorite action movies from this year...</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">by MovieFan</small>
+                                        <span class="badge bg-danger">24 replies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-white">New Album Recommendations</h5>
+                                    <p class="card-text text-muted">What albums are you listening to this month?</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">by MusicLover</small>
+                                        <span class="badge bg-danger">18 replies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="card bg-dark border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-white">Gaming Setup Tips</h5>
+                                    <p class="card-text text-muted">Share your gaming setup and get advice...</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">by GamerPro</small>
+                        <span class="badge bg-danger">32 replies</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forum Categories -->
+<div class="forum-categories mb-5">
+    <h3 class="mb-4">Forum Categories</h3>
+                        <div class="row">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-dark border-secondary h-100">
+                                    <div class="card-body text-center">
+                    <i class="fas fa-film fa-3x text-danger mb-3"></i>
+                    <h5 class="card-title text-white">Movies</h5>
+                    <p class="card-text text-muted">Discuss your favorite films</p>
+                    <span class="badge bg-secondary">156 topics</span>
+                                    </div>
+                                </div>
+                            </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-dark border-secondary h-100">
+                                    <div class="card-body text-center">
+                    <i class="fas fa-music fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title text-white">Music</h5>
+                    <p class="card-text text-muted">Share music recommendations</p>
+                    <span class="badge bg-secondary">89 topics</span>
+                                    </div>
+                                </div>
+                            </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-dark border-secondary h-100">
+                                    <div class="card-body text-center">
+                    <i class="fas fa-gamepad fa-3x text-info mb-3"></i>
+                    <h5 class="card-title text-white">Games</h5>
+                    <p class="card-text text-muted">Gaming discussions and tips</p>
+                    <span class="badge bg-secondary">203 topics</span>
+                                    </div>
+                                </div>
+                            </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card bg-dark border-secondary h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-comments fa-3x text-success mb-3"></i>
+                    <h5 class="card-title text-white">General</h5>
+                    <p class="card-text text-muted">General discussions</p>
+                    <span class="badge bg-secondary">67 topics</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+<!-- Recent Topics -->
+<div class="recent-topics">
+    <h3 class="mb-4">Recent Topics</h3>
+    <div class="list-group">
+                                <div class="list-group-item bg-dark border-secondary">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1 text-white">What's your favorite movie of 2024?</h5>
+                <small class="text-muted">2 hours ago</small>
+                                        </div>
+            <p class="mb-1 text-muted">Started by MovieCritic • 15 replies</p>
+                                </div>
+                                <div class="list-group-item bg-dark border-secondary">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1 text-white">New Gaming Console Reviews</h5>
+                <small class="text-muted">4 hours ago</small>
+                                        </div>
+            <p class="mb-1 text-muted">Started by TechReviewer • 8 replies</p>
+                                </div>
+                                <div class="list-group-item bg-dark border-secondary">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1 text-white">Best Soundtracks of the Year</h5>
+                <small class="text-muted">6 hours ago</small>
+                                        </div>
+            <p class="mb-1 text-muted">Started by MusicFan • 22 replies</p>
+                    </div>
+                </div>
+            </div>
+
+    <!-- New Topic Modal -->
+<div class="modal fade" id="newTopicModal" tabindex="-1" aria-labelledby="newTopicModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-dark border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-white" id="newTopicModalLabel">Start New Discussion</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                        <label for="topicTitle" class="form-label text-white">Topic Title</label>
+                        <input type="text" class="form-control bg-dark text-white border-secondary" id="topicTitle" placeholder="Enter your topic title">
+                        </div>
+                        <div class="mb-3">
+                        <label for="topicCategory" class="form-label text-white">Category</label>
+                        <select class="form-select bg-dark text-white border-secondary" id="topicCategory">
+                            <option value="">Select a category</option>
+                            <option value="movies">Movies</option>
+                            <option value="music">Music</option>
+                            <option value="games">Games</option>
+                            <option value="general">General</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                        <label for="topicContent" class="form-label text-white">Content</label>
+                        <textarea class="form-control bg-dark text-white border-secondary" id="topicContent" rows="5" placeholder="Share your thoughts..."></textarea>
+                        </div>
+                    </form>
+                </div>
+            <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger">Post Topic</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@section Scripts {
+    <script>
+        // Forum page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers for navigation tabs
+            const navButtons = document.querySelectorAll('.btn-group .btn');
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Add click handlers for carousel controls
+            const carouselButtons = document.querySelectorAll('.carousel-controls .btn');
+            carouselButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Add carousel functionality here
+                    console.log('Carousel button clicked');
+                });
+            });
+        });
+    </script>
+}

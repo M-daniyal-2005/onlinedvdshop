@@ -1,0 +1,170 @@
+@model List<OnlineShopDVD.Models.DVD>
+@{
+    ViewData["Title"] = "Movies";
+}
+<!-- Movies page - Updated to remove duplicate sections - Cache bust: @DateTime.Now.ToString("yyyyMMddHHmmss") -->
+
+                <!-- Top Navigation Tabs -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div class="btn-group" role="group">
+                        <a href="@Url.Action("Games", "Home")" class="btn btn-outline-secondary">Games</a>
+                        <a href="@Url.Action("Movies", "Home")" class="btn btn-danger active">Movies</a>
+                        <a href="@Url.Action("Music", "Home")" class="btn btn-outline-secondary">Music</a>
+                    </div>
+                </div>
+
+                <!-- Featured Content (Hero Section) -->
+                <div class="featured-content mb-5">
+                    <div class="position-relative">
+                        <div class="friends-watching">
+                            <small class="text-muted">
+                                <i class="fas fa-users me-1"></i>6 friends are watching
+                            </small>
+                        </div>
+                        <div class="featured-card">
+                            <img src="~/images/games/the-witcher-3.jpg" 
+                                 alt="The Matrix" class="img-fluid rounded">
+                            <div class="featured-overlay">
+                                <div class="featured-info">
+                                    <h1 class="display-4 fw-bold mb-2"></h1>
+                                    <p class="h5 mb-2">ACTION, SCI-FI, THRILLER</p>
+                                    <div class="match-percentage mb-3">
+                                        <span class="badge bg-success">95% Match</span>
+                                    </div>
+                                    <div class="featured-buttons">
+                                        <button class="btn btn-danger btn-lg me-3">
+                                            <i class="fas fa-play me-2"></i>Watch
+                                        </button>
+                                        <button class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-btn-left">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn carousel-btn-right">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Movie Filters -->
+                <section class="py-4 bg-dark">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <select class="form-select" id="genreFilter">
+                                    <option value="">All Genres</option>
+                                    <option value="action">Action</option>
+                                    <option value="comedy">Comedy</option>
+                                    <option value="drama">Drama</option>
+                                    <option value="horror">Horror</option>
+                                    <option value="sci-fi">Sci-Fi</option>
+                                    <option value="thriller">Thriller</option>
+                                    <option value="romance">Romance</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <select class="form-select" id="ratingFilter">
+                                    <option value="">All Ratings</option>
+                                    <option value="g">G</option>
+                                    <option value="pg">PG</option>
+                                    <option value="pg-13">PG-13</option>
+                                    <option value="r">R</option>
+                                    <option value="nc-17">NC-17</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <select class="form-select" id="yearFilter">
+                                    <option value="">All Years</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <button class="btn btn-success w-100" onclick="applyMovieFilters()">
+                                    <i class="fas fa-filter me-2"></i>Apply Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Movies -->
+                <section class="py-5">
+                    <div class="container">
+                        <h2 class="text-center mb-5">Featured Movies</h2>
+                        <div class="row">
+                            @foreach (var dvd in Model)
+                            {
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card movie-card h-100">
+                                        <img src="@(dvd.ImageUrl ?? "/images/placeholder.jpg")" 
+                                             class="card-img-top" alt="@dvd.Title">
+                                        <div class="card-body">
+                                            <h5 class="card-title">@dvd.Title</h5>
+                                            <p class="card-text text-muted">@dvd.Director</p>
+                                            <div class="rating mb-2">
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="text-success fw-bold">$@dvd.Price.ToString("F2")</span>
+                                                <div class="btn-group">
+                                                    <button class="btn btn-outline-success btn-sm" onclick="openMediaPlayer('trailer')">
+                                                        <i class="fas fa-play"></i>
+                                                    </button>
+                                                    @if (User.Identity?.IsAuthenticated == true)
+                                                    {
+                                                        <form asp-controller="DVD" asp-action="AddToCart" method="post" class="d-inline">
+                                                            <input type="hidden" name="dvdId" value="@dvd.Id" />
+                                                            <input type="hidden" name="quantity" value="1" />
+                                                            <button type="submit" class="btn btn-success btn-sm">
+                                                                <i class="fas fa-cart-plus"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a asp-controller="Account" asp-action="Login" class="btn btn-success btn-sm">
+                                                            <i class="fas fa-cart-plus"></i>
+                                                        </a>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </section>
+
+@section Scripts {
+    <script>
+        // Movies page specific functionality
+        function applyMovieFilters() {
+            const genre = document.getElementById('genreFilter').value;
+            const rating = document.getElementById('ratingFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            
+            let filterText = 'Filtering movies by: ';
+            if (genre) filterText += `Genre: ${genre} `;
+            if (rating) filterText += `Rating: ${rating} `;
+            if (year) filterText += `Year: ${year} `;
+            
+            showNotification(filterText, 'info');
+        }
+    </script>
+}
+
+

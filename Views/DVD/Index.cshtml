@@ -1,0 +1,82 @@
+@model IEnumerable<OnlineShopDVD.Models.DVD>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-white">Movies</h1>
+    <div class="d-flex gap-2">
+        <form asp-action="Index" method="get" class="d-flex">
+            <input class="form-control bg-dark border-secondary text-white me-2" type="search" name="searchString" value="@ViewBag.SearchString" placeholder="Search movies..." aria-label="Search">
+            <button class="btn btn-red" type="submit">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Category Filter -->
+<div class="row mb-4">
+    <div class="col-12">
+        <form asp-action="Index" method="get" class="d-flex">
+            <select name="categoryId" class="form-select bg-dark border-secondary text-white me-2" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                @foreach (var category in ViewBag.Categories)
+                {
+                    <option value="@category.Id" selected="@(ViewBag.CurrentCategoryId == category.Id)">@category.Name</option>
+                }
+            </select>
+            @if (!string.IsNullOrEmpty(ViewBag.SearchString))
+            {
+                <input type="hidden" name="searchString" value="@ViewBag.SearchString" />
+            }
+        </form>
+    </div>
+</div>
+
+<!-- Movies Grid -->
+<div class="movies-section">
+    <div class="row">
+        @if (Model.Any())
+        {
+            @foreach (var dvd in Model)
+            {
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="movie-card">
+                        <div class="position-relative">
+                            <span class="genre-tag">@(dvd.Category?.Name ?? "Movie")</span>
+                            @if (!string.IsNullOrEmpty(dvd.ImageUrl))
+                            {
+                                <img src="@dvd.ImageUrl" class="img-fluid rounded" alt="@dvd.Title">
+                            }
+                            else
+                            {
+                                <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                                     class="img-fluid rounded" alt="@dvd.Title">
+                            }
+                        </div>
+                        <h6 class="mt-2 text-white">@dvd.Title</h6>
+                        <small class="text-muted">@dvd.ReleaseYear</small>
+                        <div class="rating mt-1">
+                            <span class="text-warning">$@dvd.Price.ToString("F2")</span>
+                        </div>
+                        <div class="mt-2">
+                            <a asp-action="Details" asp-route-id="@dvd.Id" class="btn btn-sm btn-outline-warning">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h4>No Movies Found</h4>
+                    <p>No movies match your search criteria. Try adjusting your search terms or browse all categories.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>

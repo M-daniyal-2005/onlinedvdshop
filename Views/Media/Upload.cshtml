@@ -1,0 +1,27 @@
+@{
+	ViewData["Title"] = "Upload Media";
+}
+
+<h2>Upload Media</h2>
+
+<form asp-action="Upload" method="post" enctype="multipart/form-data" class="mt-3">
+	<input type="hidden" name="dvdId" value="@ViewBag.DVDId" />
+	<div class="mb-3">
+		<label class="form-label">Media Type</label>
+		<select name="mediaType" class="form-select bg-dark text-white border-secondary">
+			<option value="audio">Audio</option>
+			<option value="video">Video</option>
+		</select>
+	</div>
+	<div class="form-check mb-3">
+		<input class="form-check-input" type="checkbox" name="isPreview" id="isPreview" checked />
+		<label class="form-check-label" for="isPreview">Preview</label>
+	</div>
+	<div class="mb-3">
+		<label class="form-label">File</label>
+		<input type="file" name="file" class="form-control bg-dark text-white border-secondary" />
+	</div>
+	<button class="btn btn-success">Upload</button>
+</form>
+
+

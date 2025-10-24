@@ -1,0 +1,39 @@
+@model OnlineShopDVD.Models.PurchaseInvoice
+
+<h2>Add Purchase Invoice</h2>
+
+<form asp-action="Create" method="post" class="mt-3">
+	<div class="mb-3">
+		<label class="form-label">Supplier</label>
+		<select asp-for="SupplierId" class="form-select bg-dark text-white border-secondary" required>
+			<option value="">Select Supplier</option>
+			@foreach (var s in ViewBag.Suppliers)
+			{
+				<option value="@s.Id">@s.Name</option>
+			}
+		</select>
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Product</label>
+		<select asp-for="DVDId" class="form-select bg-dark text-white border-secondary" required>
+			<option value="">Select Product</option>
+			@foreach (var d in ViewBag.DVDs)
+			{
+				<option value="@d.Id">@d.Title</option>
+			}
+		</select>
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Quantity</label>
+		<input asp-for="Quantity" type="number" min="1" class="form-control bg-dark text-white border-secondary" required />
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Cost per Unit</label>
+		<input asp-for="Cost" type="number" step="0.01" min="0" class="form-control bg-dark text-white border-secondary" required />
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Purchase Date</label>
+		<input asp-for="PurchaseDate" type="datetime-local" class="form-control bg-dark text-white border-secondary" required />
+	</div>
+	<button class="btn btn-success">Create</button>
+</form>

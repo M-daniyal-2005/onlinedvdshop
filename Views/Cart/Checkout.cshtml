@@ -1,0 +1,84 @@
+@model OnlineShopDVD.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1 class="text-white mb-4">Checkout</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="checkout-form">
+            <form asp-action="Checkout" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="card bg-dark border-secondary mb-4">
+                    <div class="card-header bg-secondary">
+                        <h5 class="text-white mb-0">
+                            <i class="fas fa-shipping-fast me-2"></i>Shipping Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="ShippingAddress" class="form-label text-white"></label>
+                            <input asp-for="ShippingAddress" class="form-control bg-dark text-white border-secondary" placeholder="Enter your address" />
+                            <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ShippingCity" class="form-label text-white"></label>
+                            <input asp-for="ShippingCity" class="form-control bg-dark text-white border-secondary" placeholder="Enter your city" />
+                            <span asp-validation-for="ShippingCity" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ShippingPostalCode" class="form-label text-white"></label>
+                            <input asp-for="ShippingPostalCode" class="form-control bg-dark text-white border-secondary" placeholder="Enter postal code" />
+                            <span asp-validation-for="ShippingPostalCode" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label text-white">Special Instructions (Optional)</label>
+                            <textarea asp-for="Notes" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Any special delivery instructions..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-red btn-lg">
+                    <i class="fas fa-credit-card me-2"></i>Place Order
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="order-summary">
+            <div class="card bg-dark border-secondary">
+                <div class="card-header bg-secondary">
+                    <h5 class="text-white mb-0">
+                        <i class="fas fa-receipt me-2"></i>Order Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">@item.Title x @item.Quantity</span>
+                            <span class="text-white">$@item.TotalPrice.ToString("F2")</span>
+                        </div>
+                    }
+                    <hr class="border-secondary">
+                    <div class="d-flex justify-content-between">
+                        <strong class="text-white">Total:</strong>
+                        <strong class="text-warning">$@Model.TotalAmount.ToString("F2")</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

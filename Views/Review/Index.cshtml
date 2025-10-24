@@ -1,0 +1,229 @@
+@model IEnumerable<OnlineShopDVD.Models.Review>
+
+<h2 class="mb-3">Latest Reviews</h2>
+
+@foreach (var r in Model)
+{
+	<div class="card bg-dark border-secondary mb-3">
+		<div class="card-body">
+			<h5 class="card-title">@r.DVD.Title</h5>
+			<p class="card-text">Rating: @r.Rating/5</p>
+			@if (!string.IsNullOrWhiteSpace(r.Comment))
+			{
+				<p class="text-muted">@r.Comment</p>
+			}
+			<small class="text-secondary">by @r.User.UserName on @r.CreatedAt.ToLocalTime().ToString("g")</small>
+		</div>
+	</div>
+}
+
+@{
+    ViewData["Title"] = "Reviews";
+}
+
+<!-- Top Navigation Tabs -->
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-outline-secondary">Latest</button>
+        <button type="button" class="btn btn-danger active">Top Rated</button>
+        <button type="button" class="btn btn-outline-secondary">Categories</button>
+    </div>
+</div>
+
+<!-- Featured Review Section -->
+<div class="featured-content mb-5">
+    <div class="position-relative">
+        <div class="friends-watching">
+            <small class="text-muted">
+                <i class="fas fa-star me-1"></i>Editor's Choice
+            </small>
+        </div>
+        <div class="featured-card">
+            <img src="https://images.unsplash.com/photo-1489599804151-0e4b1b0b0b0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                 alt="Movie Review" class="img-fluid rounded">
+            <div class="featured-overlay">
+                <div class="featured-info">
+                    <h1 class="display-4 fw-bold mb-2">MOVIE REVIEWS</h1>
+                    <p class="h5 mb-2">EXPERT OPINIONS & RATINGS</p>
+                    <div class="match-percentage mb-3">
+                        <span class="badge bg-success">★★★★★ 4.8/5</span>
+                    </div>
+                    <div class="featured-buttons">
+                        <button class="btn btn-danger btn-lg me-3">
+                            <i class="fas fa-star me-2"></i>Read Review
+                        </button>
+                        <button class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-thumbs-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Review Filters -->
+<div class="review-filters mb-4">
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary active">All Reviews</button>
+        <button class="btn btn-outline-secondary">Movies</button>
+        <button class="btn btn-outline-secondary">Music</button>
+        <button class="btn btn-outline-secondary">Games</button>
+        <button class="btn btn-outline-secondary">5 Stars</button>
+        <button class="btn btn-outline-secondary">4+ Stars</button>
+    </div>
+</div>
+
+<!-- Reviews Grid -->
+<div class="row">
+    <div class="col-lg-8">
+        <div class="reviews-list">
+            <!-- Featured Review -->
+            <div class="review-card featured mb-4">
+                <div class="row">
+                    <div class="col-md-3">
+                        <img src="https://images.unsplash.com/photo-1489599804151-0e4b1b0b0b0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                             alt="Movie Poster" class="img-fluid rounded">
+                    </div>
+                    <div class="col-md-9">
+                        <div class="review-content">
+                            <div class="review-header">
+                                <h4 class="review-title">The Dark Knight - A Masterpiece</h4>
+                                <div class="review-rating">
+                                    <span class="stars">★★★★★</span>
+                                    <span class="rating-text">5.0/5</span>
+                                </div>
+                            </div>
+                            <p class="review-excerpt">Christopher Nolan's The Dark Knight is a cinematic masterpiece that redefines the superhero genre. With outstanding performances from Christian Bale and Heath Ledger...</p>
+                            <div class="review-meta">
+                                <div class="reviewer-info">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                         alt="Reviewer" class="reviewer-avatar rounded-circle me-2">
+                                    <span class="reviewer-name">John Smith</span>
+                                    <span class="text-muted ms-2">Movie Critic</span>
+                                </div>
+                                <span class="review-date text-muted">
+                                    <i class="fas fa-clock me-1"></i>2 days ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Regular Reviews -->
+            <div class="review-card mb-4">
+                <div class="row">
+                    <div class="col-md-2">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Album Cover" class="img-fluid rounded">
+                    </div>
+                    <div class="col-md-10">
+                        <div class="review-content">
+                            <div class="review-header">
+                                <h5 class="review-title">New Album Review: "Midnight Dreams"</h5>
+                                <div class="review-rating">
+                                    <span class="stars">★★★★☆</span>
+                                    <span class="rating-text">4.2/5</span>
+                                </div>
+                            </div>
+                            <p class="review-excerpt">The latest album from the popular artist showcases incredible musical growth and experimentation...</p>
+                            <div class="review-meta">
+                                <div class="reviewer-info">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                         alt="Reviewer" class="reviewer-avatar rounded-circle me-2">
+                                    <span class="reviewer-name">Sarah Johnson</span>
+                                    <span class="text-muted ms-2">Music Reviewer</span>
+                                </div>
+                                <span class="review-date text-muted">
+                                    <i class="fas fa-clock me-1"></i>1 week ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card mb-4">
+                <div class="row">
+                    <div class="col-md-2">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Game Cover" class="img-fluid rounded">
+                    </div>
+                    <div class="col-md-10">
+                        <div class="review-content">
+                            <div class="review-header">
+                                <h5 class="review-title">Game Review: "Cyberpunk 2077"</h5>
+                                <div class="review-rating">
+                                    <span class="stars">★★★☆☆</span>
+                                    <span class="rating-text">3.5/5</span>
+                                </div>
+                            </div>
+                            <p class="review-excerpt">Despite the initial launch issues, Cyberpunk 2077 offers an immersive open-world experience with stunning visuals...</p>
+                            <div class="review-meta">
+                                <div class="reviewer-info">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                                         alt="Reviewer" class="reviewer-avatar rounded-circle me-2">
+                                    <span class="reviewer-name">Mike Chen</span>
+                                    <span class="text-muted ms-2">Gaming Expert</span>
+                                </div>
+                                <span class="review-date text-muted">
+                                    <i class="fas fa-clock me-1"></i>2 weeks ago
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Review Sidebar -->
+    <div class="col-lg-4">
+        <div class="review-sidebar">
+            <h5 class="mb-3">Top Reviewers</h5>
+            <div class="top-reviewers">
+                <div class="reviewer-item mb-3">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                         alt="Reviewer" class="reviewer-avatar rounded-circle me-3">
+                    <div class="reviewer-info">
+                        <h6>John Smith</h6>
+                        <small class="text-muted">Movie Critic</small>
+                        <div class="reviewer-stats">
+                            <span class="text-warning">★★★★★</span>
+                            <span class="text-muted ms-2">127 reviews</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="reviewer-item mb-3">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&q=80" 
+                         alt="Reviewer" class="reviewer-avatar rounded-circle me-3">
+                    <div class="reviewer-info">
+                        <h6>Sarah Johnson</h6>
+                        <small class="text-muted">Music Reviewer</small>
+                        <div class="reviewer-stats">
+                            <span class="text-warning">★★★★☆</span>
+                            <span class="text-muted ms-2">89 reviews</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Review page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers for review filters
+            const filterButtons = document.querySelectorAll('.review-filters .btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+}

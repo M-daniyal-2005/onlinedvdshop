@@ -1,0 +1,43 @@
+@model IEnumerable<OnlineShopDVD.Models.Review>
+@{
+	ViewData["Title"] = "Pending Reviews";
+}
+
+<h2 class="mb-3">Pending Reviews</h2>
+
+<table class="table table-dark table-striped">
+	<thead>
+		<tr>
+			<th>Product</th>
+			<th>User</th>
+			<th>Rating</th>
+			<th>Comment</th>
+			<th>Date</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var r in Model)
+		{
+			<tr>
+				<td>@r.DVD.Title</td>
+				<td>@r.User.UserName</td>
+				<td>@r.Rating</td>
+				<td>@r.Comment</td>
+				<td>@r.CreatedAt.ToLocalTime().ToString("g")</td>
+				<td class="text-end">
+					<form asp-action="Approve" method="post" class="d-inline">
+						<input type="hidden" name="id" value="@r.Id" />
+						<button type="submit" class="btn btn-success btn-sm">Approve</button>
+					</form>
+					<form asp-action="Delete" method="post" class="d-inline ms-2">
+						<input type="hidden" name="id" value="@r.Id" />
+						<button type="submit" class="btn btn-danger btn-sm">Delete</button>
+					</form>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
+

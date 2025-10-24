@@ -1,0 +1,81 @@
+@model OnlineShopDVD.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="auth-card">
+            <div class="card bg-dark border-secondary">
+                <div class="card-header bg-secondary text-center">
+                    <h2 class="text-white mb-0">
+                        <i class="fas fa-user-plus me-2"></i>Join DEMOVIE
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="registerForm" asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="FirstName" class="form-label text-white"></label>
+                                    <input asp-for="FirstName" class="form-control bg-dark text-white border-secondary" 
+                                           autocomplete="given-name" aria-required="true" placeholder="First Name" />
+                                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="LastName" class="form-label text-white"></label>
+                                    <input asp-for="LastName" class="form-control bg-dark text-white border-secondary" 
+                                           autocomplete="family-name" aria-required="true" placeholder="Last Name" />
+                                    <span asp-validation-for="LastName" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label text-white"></label>
+                            <input asp-for="Email" class="form-control bg-dark text-white border-secondary" 
+                                   autocomplete="username" aria-required="true" placeholder="Enter your email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label text-white"></label>
+                            <input asp-for="Password" class="form-control bg-dark text-white border-secondary" 
+                                   autocomplete="new-password" aria-required="true" placeholder="Create a password" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="form-label text-white"></label>
+                            <input asp-for="ConfirmPassword" class="form-control bg-dark text-white border-secondary" 
+                                   autocomplete="new-password" aria-required="true" placeholder="Confirm your password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button id="registerSubmit" type="submit" class="btn btn-red btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <p class="text-muted">
+                                Already have an account? 
+                                <a asp-action="Login" class="text-warning">Log in here</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

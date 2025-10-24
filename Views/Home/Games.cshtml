@@ -1,0 +1,315 @@
+@model List<OnlineShopDVD.Models.DVD>
+@{
+    ViewData["Title"] = "Games";
+}
+
+                <!-- Top Navigation Tabs -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div class="btn-group" role="group">
+                        <a href="@Url.Action("Games", "Home")" class="btn btn-danger active">Games</a>
+                        <a href="@Url.Action("Movies", "Home")" class="btn btn-outline-secondary">Movies</a>
+                        <a href="@Url.Action("Music", "Home")" class="btn btn-outline-secondary">Music</a>
+                    </div>
+                </div>
+
+                <!-- Featured Content (Hero Section) -->
+                <div class="featured-content mb-5">
+                    <div class="position-relative">
+                        <div class="friends-watching">
+                            <small class="text-muted">
+                                <i class="fas fa-users me-1"></i>8 friends are playing
+                            </small>
+                        </div>
+                        <div class="featured-card">
+                            <img src="~/images/games/cyberpunk-hero.jpg" 
+                                 alt="Cyberpunk 2077" class="img-fluid rounded">
+                            <div class="featured-overlay">
+                                <div class="featured-info">
+                                    <h1 class="display-4 fw-bold mb-2">CYBERPUNK 2077</h1>
+                                    <p class="h5 mb-2">RPG, ACTION, OPEN WORLD</p>
+                                    <div class="match-percentage mb-3">
+                                        <span class="badge bg-success">92% Match</span>
+                                    </div>
+                                    <div class="featured-buttons">
+                                        <button class="btn btn-danger btn-lg me-3">
+                                            <i class="fas fa-play me-2"></i>Play
+                                        </button>
+                                        <button class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-btn-left">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn carousel-btn-right">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Filters -->
+                <section class="py-4 bg-dark">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <select class="form-select" id="genreFilter">
+                                    <option value="">All Genres</option>
+                                    <option value="action">Action</option>
+                                    <option value="adventure">Adventure</option>
+                                    <option value="rpg">RPG</option>
+                                    <option value="strategy">Strategy</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="racing">Racing</option>
+                                    <option value="puzzle">Puzzle</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <select class="form-select" id="platformFilter">
+                                    <option value="">All Platforms</option>
+                                    <option value="pc">PC</option>
+                                    <option value="playstation">PlayStation</option>
+                                    <option value="xbox">Xbox</option>
+                                    <option value="nintendo">Nintendo</option>
+                                    <option value="mobile">Mobile</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <select class="form-select" id="yearFilter">
+                                    <option value="">All Years</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <button class="btn btn-success w-100" onclick="applyGameFilters()">
+                                    <i class="fas fa-filter me-2"></i>Apply Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Games -->
+                <section class="py-5">
+                    <div class="container">
+                        <h2 class="text-center mb-5">Featured Games</h2>
+                        <div class="row">
+                            @foreach (var dvd in Model)
+                            {
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card game-card h-100">
+                                        <img src="@(dvd.ImageUrl ?? "/images/placeholder.jpg")" 
+                                             class="card-img-top" alt="@dvd.Title">
+                                        <div class="card-body">
+                                            <h5 class="card-title">@dvd.Title</h5>
+                                            <p class="card-text text-muted">@dvd.Director</p>
+                                            <div class="rating mb-2">
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                                <i class="fas fa-star text-warning"></i>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span class="text-success fw-bold">$@dvd.Price.ToString("F2")</span>
+                                                <div class="btn-group">
+                                                    <button class="btn btn-outline-success btn-sm" onclick="openMediaPlayer('trailer')">
+                                                        <i class="fas fa-play"></i>
+                                                    </button>
+                                                    @if (User.Identity?.IsAuthenticated == true)
+                                                    {
+                                                        <form asp-controller="DVD" asp-action="AddToCart" method="post" class="d-inline">
+                                                            <input type="hidden" name="dvdId" value="@dvd.Id" />
+                                                            <input type="hidden" name="quantity" value="1" />
+                                                            <button type="submit" class="btn btn-success btn-sm">
+                                                                <i class="fas fa-cart-plus"></i>
+                                                            </button>
+                                                        </form>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a asp-controller="Account" asp-action="Login" class="btn btn-success btn-sm">
+                                                            <i class="fas fa-cart-plus"></i>
+                                                        </a>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Game Trailers Section -->
+                <section class="py-5 bg-dark">
+                    <div class="container">
+                        <h2 class="text-center mb-5">Latest Game Trailers</h2>
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="trailer-card">
+                                    <div class="trailer-thumbnail position-relative">
+                                        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                             class="img-fluid rounded" alt="Game Trailer">
+                                        <div class="play-button position-absolute top-50 start-50 translate-middle">
+                                            <button class="btn btn-success btn-lg rounded-circle" onclick="openMediaPlayer('trailer')">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="trailer-info mt-3">
+                                        <h5>Cyberpunk 2077 - Gameplay Trailer</h5>
+                                        <p class="text-muted">Experience the future of gaming</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="trailer-card">
+                                    <div class="trailer-thumbnail position-relative">
+                                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                             class="img-fluid rounded" alt="Game Trailer">
+                                        <div class="play-button position-absolute top-50 start-50 translate-middle">
+                                            <button class="btn btn-success btn-lg rounded-circle" onclick="openMediaPlayer('trailer')">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="trailer-info mt-3">
+                                        <h5>The Witcher 3 - Next-Gen Update</h5>
+                                        <p class="text-muted">Enhanced graphics and performance</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="trailer-card">
+                                    <div class="trailer-thumbnail position-relative">
+                                        <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                             class="img-fluid rounded" alt="Game Trailer">
+                                        <div class="play-button position-absolute top-50 start-50 translate-middle">
+                                            <button class="btn btn-success btn-lg rounded-circle" onclick="openMediaPlayer('trailer')">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="trailer-info mt-3">
+                                        <h5>Elden Ring - Launch Trailer</h5>
+                                        <p class="text-muted">The ultimate fantasy adventure</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Free Demos -->
+                <section class="py-5">
+                    <div class="container">
+                        <h2 class="text-center mb-5">Free Game Demos</h2>
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card free-download-card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-gamepad fa-3x text-success mb-3"></i>
+                                        <h5 class="card-title">Sample Game Demo 1</h5>
+                                        <p class="card-text">Action | 2023</p>
+                                        <button class="btn btn-success" onclick="downloadContent('demo1', 'Game Demo')">
+                                            <i class="fas fa-download me-2"></i>Download Demo
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card free-download-card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-gamepad fa-3x text-success mb-3"></i>
+                                        <h5 class="card-title">Sample Game Demo 2</h5>
+                                        <p class="card-text">RPG | 2023</p>
+                                        <button class="btn btn-success" onclick="downloadContent('demo2', 'Game Demo')">
+                                            <i class="fas fa-download me-2"></i>Download Demo
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card free-download-card h-100">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-gamepad fa-3x text-success mb-3"></i>
+                                        <h5 class="card-title">Sample Game Demo 3</h5>
+                                        <p class="card-text">Strategy | 2023</p>
+                                        <button class="btn btn-success" onclick="downloadContent('demo3', 'Game Demo')">
+                                            <i class="fas fa-download me-2"></i>Download Demo
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gaming News -->
+                <section class="py-5 bg-dark">
+                    <div class="container">
+                        <h2 class="text-center mb-5">Gaming News</h2>
+                        <div class="row">
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card news-card h-100">
+                                    <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                         class="card-img-top" alt="Gaming News">
+                                    <div class="card-body">
+                                        <h5 class="card-title">New Gaming Console Released</h5>
+                                        <p class="card-text">The latest gaming console promises revolutionary graphics and performance...</p>
+                                        <small class="text-muted">2 hours ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card news-card h-100">
+                                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                         class="card-img-top" alt="Gaming News">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Game of the Year Awards</h5>
+                                        <p class="card-text">Check out the winners of this year's prestigious gaming awards...</p>
+                                        <small class="text-muted">5 hours ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="card news-card h-100">
+                                    <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                                         class="card-img-top" alt="Gaming News">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Upcoming Game Releases</h5>
+                                        <p class="card-text">Mark your calendars for these highly anticipated game releases...</p>
+                                        <small class="text-muted">1 day ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+@section Scripts {
+    <script>
+        // Games page specific functionality
+        function applyGameFilters() {
+            const genre = document.getElementById('genreFilter').value;
+            const platform = document.getElementById('platformFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            
+            let filterText = 'Filtering games by: ';
+            if (genre) filterText += `Genre: ${genre} `;
+            if (platform) filterText += `Platform: ${platform} `;
+            if (year) filterText += `Year: ${year} `;
+            
+            showNotification(filterText, 'info');
+        }
+    </script>
+}

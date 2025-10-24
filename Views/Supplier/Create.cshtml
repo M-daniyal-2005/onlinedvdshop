@@ -1,0 +1,31 @@
+@model OnlineShopDVD.Models.Supplier
+
+<h2>Add Supplier</h2>
+
+<form asp-action="Create" method="post" class="mt-3">
+	<div class="mb-3">
+		<label class="form-label">Name</label>
+		<input asp-for="Name" class="form-control bg-dark text-white border-secondary" required />
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Contact Name</label>
+		<input asp-for="ContactName" class="form-control bg-dark text-white border-secondary" />
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Email</label>
+		<input asp-for="Email" type="email" class="form-control bg-dark text-white border-secondary" />
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Phone</label>
+		<input asp-for="Phone" class="form-control bg-dark text-white border-secondary" />
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Address</label>
+		<textarea asp-for="Address" class="form-control bg-dark text-white border-secondary" rows="3"></textarea>
+	</div>
+	<div class="form-check mb-3">
+		<input asp-for="IsActive" class="form-check-input" checked />
+		<label class="form-check-label">Active</label>
+	</div>
+	<button class="btn btn-success">Create</button>
+</form>
